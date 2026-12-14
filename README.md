@@ -1,1 +1,1 @@
-# aws-cost-simulator
+# AWS Cost Simulator
