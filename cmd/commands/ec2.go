@@ -2,10 +2,10 @@ package commands
 
 import (
 	"fmt"
-	"strconv"
 	"github.com/TechAbraao/aws-cost-simulator/internal/provider"
 	"github.com/TechAbraao/aws-cost-simulator/internal/services"
 	"github.com/spf13/cobra"
+	"strconv"
 )
 
 func NewEC2Command() *cobra.Command {
@@ -28,12 +28,19 @@ func NewEC2Command() *cobra.Command {
 			if err != nil {
 				return err
 			}
-
-			fmt.Printf("Instância: %s\n", instanceType)
-			fmt.Printf("Tempo utilizado: %.2f horas\n", hours)
-			fmt.Printf("Taxa: US$ %.6f por hora\n", hourlyRate)
-			fmt.Printf("Custo estimado: US$ %.6f\n", hourlyRate*hours)
-
+			fmt.Println()
+			fmt.Println("*==================================*")
+			fmt.Println("*      AWS PRICING SIMULATOR	   *")
+			fmt.Println("*==================================*")
+			fmt.Println()
+			fmt.Printf("* Instância: %s\n", instanceType)
+			fmt.Printf("* Tempo utilizado: %.2f horas\n", hours)
+			fmt.Printf("* Taxa: US$ %.6f por hora\n", hourlyRate)
+			fmt.Println()
+			fmt.Println("--------------------------------")
+			fmt.Println()
+			fmt.Printf("* Custo estimado: US$ %.6f\n", hourlyRate*hours)
+			fmt.Println()
 			return nil
 		},
 	}
