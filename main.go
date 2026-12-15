@@ -1,7 +1,11 @@
 package main
 
-import "github.com/TechAbraao/aws-cost-simulator/cmd"
+import (
+	"github.com/TechAbraao/aws-cost-simulator/cmd"
+	"github.com/TechAbraao/aws-cost-simulator/cmd/commands"
+)
 
 func main() {
-	cmd.Init()
+	commands.RegisterCommands(cmd.RootCmd)
+	cmd.Execute()
 }
