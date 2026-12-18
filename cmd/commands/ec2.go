@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"github.com/TechAbraao/aws-cost-simulator/internal/provider"
 	"github.com/TechAbraao/aws-cost-simulator/internal/services"
+	"github.com/TechAbraao/aws-cost-simulator/internal/calculator"
 	"github.com/spf13/cobra"
 	"strconv"
 )
@@ -28,6 +29,12 @@ func NewEC2Command() *cobra.Command {
 			if err != nil {
 				return err
 			}
+
+			var estimateCost float64 = (hourlyRate*hours)
+			newHttpClient := calculator.NewClient()
+			status, estimatedCostInDollar := calculator.USDToBRL(newHttpClient, estimateCost)
+			fmt.Printf("DEBUG STATUS: %v\n", status)
+
 			fmt.Println()
 			fmt.Println("*==================================*")
 			fmt.Println("*      AWS PRICING SIMULATOR	   *")
@@ -39,7 +46,8 @@ func NewEC2Command() *cobra.Command {
 			fmt.Println()
 			fmt.Println("--------------------------------")
 			fmt.Println()
-			fmt.Printf("* Custo estimado: US$ %.6f\n", hourlyRate*hours)
+			fmt.Printf("* Custo estimado em USD: US$ %.6f\n", hourlyRate*hours)
+			fmt.Printf("* Custo estimado em BRL: R$ %.6f\n", estimatedCostInDollar)
 			fmt.Println()
 			return nil
 		},
